@@ -151,13 +151,13 @@ pool:
 - **Card**: 24 GB (RTX A6000 48 GB, A40 48 GB, RTX 4090 24 GB and L40S 48 GB all fit). The image
   uses CUDA 12.4, so the host driver must support CUDA 12.4 (driver 550 or later).
 - **Disk**: the unpacked image (about 8.5 GB) plus the weights (15.1 GB), plus the compressed
-  layers while Docker pulls (about 3.7 GB) and room for clips. Rent with
+  layers while Docker pulls (4.06 GB) and room for clips. Rent with
   `offer_policy.min_disk_gb` of **at least 40, 50 to be safe**. On RunPod, the weights land on
   the **container disk** (`/opt/foley/weights`), not the kept volume (see "Open questions").
 - **Host memory**: Tencent's code loads each pickle into host memory before moving it to the card.
   The 10.3 GB XXL file sets the peak, so allow about 24 GB of RAM. On GPM's owned machines the
   agent uses `needs.memory_gb` as the container's memory limit (D180).
-- **Start time**: the image pull (about 3.7 GB), then the weights fetch (15.1 GB), the hashing
+- **Start time**: the image pull (4.06 GB), then the weights fetch (15.1 GB), the hashing
   (about a minute) and loading. Allow `max_preparing_minutes` of at least 20 to 30.
 
 ## Size estimates
@@ -166,7 +166,7 @@ pool:
 |---|---|---|
 | Base `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` | 3.34 GB (measured: the manifest's layers) | about 7.5 GB (estimate) |
 | Added: Python wheels (0.24 GB of wheels, measured from PyPI for the lock), transformers, ffmpeg, Tencent's code | about 0.35 GB | about 1 GB |
-| **Image** | **about 3.7 GB** | **about 8.5 GB** |
+| **Image** | **4.06 GB** (measured: 0.1.0's manifest) | **about 8.5 GB** |
 | **Weights, fetched at start** | **15.06 GB** (exact: Tencent 12.74, SigLIP2 1.54, CLAP 0.78) | 15.06 GB |
 
 ## Tests
@@ -204,6 +204,7 @@ uv pip install --python .venv/bin/python fastapi==0.117.1 starlette==0.48.0 pyda
 5. **The wrapper's licence**: MIT for this repository's own files, with `tpinchasi` as the copyright
    holder. The DAC-VAE code's own licence (Descript's original is MIT) is not
    restated in Tencent's notice and should be confirmed.
-6. **Not yet run**: the image has not been built, and the model has not run in it. The lock was
-   resolved against Tencent's code date and has not been tested on a card. The first live run is a
+6. **Not yet run on a card**: the image is built (0.1.0, `sha256:a9406ca47b1e646bc8bdf7f41a41ba634c63231e2897baf3a4c2a7b5c50793f6`,
+   4.06 GB compressed, built 2026-12-12), but the model has not run in it. The lock was resolved
+   against Tencent's code date and has not been tested on a card. The first live run is a
    capped rented check.
