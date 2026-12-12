@@ -1,0 +1,36 @@
+# What the image installs on top of its base (pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime).
+# Compiled into requirements.lock for linux x86_64, Python 3.11 — see README "Updating the pins".
+#
+# PyTorch itself comes from the base image; these three lines only hold the resolver to the
+# versions the base carries, and are taken out of the lock (tools/lock.sh).
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+
+# HunyuanVideo-Foley's own requirements.txt at df7b005, inference part only (no gradio,
+# pandas/pyarrow — only infer.py's CSV mode reads them — and no development tools).
+numpy==1.26.4
+scipy
+diffusers
+timm
+accelerate
+transformers @ git+https://github.com/huggingface/transformers@a957b7911a758d54597914b4479fe6e81424d64f
+sentencepiece
+descript-audiotools @ git+https://github.com/descriptinc/audiotools@348ebf2034ce24e2a91a553e3171cb00c0c71678
+pillow
+av
+einops
+pyyaml
+omegaconf
+easydict
+loguru
+tqdm
+setuptools
+urllib3==2.4.0
+
+# Fetching the pinned weights at start.
+huggingface_hub
+
+# The server keeping GPM's container contract.
+fastapi
+uvicorn

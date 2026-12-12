@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foley-server"
+version = "0.1.0"
+description = "HunyuanVideo-Foley XXL behind GPM's container contract (task video-to-audio)"
+requires-python = ">=3.10"
+# Installed in the image with --no-deps: every dependency is pinned in requirements.lock.
+dependencies = ["fastapi", "uvicorn", "huggingface_hub"]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[tool.setuptools]
+packages = ["foley_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

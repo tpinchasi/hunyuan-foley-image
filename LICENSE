@@ -1,0 +1,29 @@
+This repository holds two kinds of file under two licences.
+
+1. foley_server/model.py, and Tencent's code the image copies in at build time, are Tencent Hunyuan
+   Works under the Tencent Hunyuan Community License Agreement: see NOTICE and
+   licenses/TENCENT-HUNYUAN-COMMUNITY-LICENSE.txt. Its territory excludes the European Union, the
+   United Kingdom and South Korea.
+
+2. Every other file of this repository's own (the server, the Dockerfile, the tests, the tools and
+   the documents) is under the MIT licence below.
+
+----------------------------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 tpinchasi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

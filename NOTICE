@@ -1,0 +1,35 @@
+Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.
+
+Powered by Tencent Hunyuan.
+
+----------------------------------------------------------------------------------------------------
+What this image and repository carry of Tencent HunyuanVideo-Foley
+
+- Tencent's code, unmodified, from https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley at commit
+  df7b005b5023df2a9b73e1d66dd51d452799884e, copied into the image at /opt/hunyuanvideo-foley
+  (hunyuanvideo_foley/, configs/, LICENSE, NOTICE, README.md). The rest of that repository is left out.
+- foley_server/model.py: `load()` is adapted from Tencent's
+  hunyuanvideo_foley/utils/model_utils.py::load_model, and `generate()` follows infer.py::infer, at
+  that commit. That file carries a notice saying what was changed (Tencent Hunyuan Community License,
+  section 3(b)). It is a derivative of Tencent Hunyuan Works and is under that licence.
+- No weights. The container fetches tencent/HunyuanVideo-Foley at revision
+  3abd4e833b95b8db0fc9c687afc52483a48e9a97 from Hugging Face when it starts.
+
+The full agreement is in licenses/TENCENT-HUNYUAN-COMMUNITY-LICENSE.txt (in the image:
+/opt/foley/licenses/), and Tencent's own notice — including the MIT licence of Synchformer
+(Copyright (c) 2024 Vladimir Iashin) — in licenses/TENCENT-NOTICE.txt.
+
+----------------------------------------------------------------------------------------------------
+Use restrictions (Tencent Hunyuan Community License, sections 5(a), 5(b) and 5(c)) — they bind
+everyone who receives, runs or uses this image:
+
+- The licence applies only in its Territory: worldwide EXCEPT the European Union, the United Kingdom
+  and South Korea. Using, reproducing, modifying, distributing or displaying the Tencent Hunyuan
+  Works, their Output or results outside the Territory is unlicensed. Do not pull, run or use this
+  image, or display what it makes, in the EU, the UK or South Korea.
+- Use must comply with applicable law and with Tencent's Acceptable Use Policy (Exhibit A of the
+  agreement), which is incorporated in it.
+- You must not use the Tencent Hunyuan Works, or any Output or results of them, to improve any
+  other AI model (other than Tencent Hunyuan or Model Derivatives of it).
+- A licensee whose products had more than 100 million monthly active users on the release date must
+  ask Tencent for a licence (section 4).

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+weights/
+*.mp4
+*.webm
+*.mov
+!examples/*.mp4
+env
+.env
